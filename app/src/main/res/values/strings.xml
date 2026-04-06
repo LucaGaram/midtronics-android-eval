@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Midtronics Android Eval</string>
+    <string name="profile_fragment_header">Profile</string>
 </resources>
