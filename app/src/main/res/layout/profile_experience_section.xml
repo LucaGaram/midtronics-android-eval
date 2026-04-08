@@ -9,7 +9,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
-        android:text="Professional Experience"
+        android:text="@string/profile_experience_header"
         android:textSize="20sp"
         android:textStyle="bold" />
 
@@ -23,7 +23,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="4dp"
-            android:text="@string/profile_work_experience_clearscanai_title"
+            android:text="@string/profile_experience_clearscanai_title"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -31,7 +31,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:lineSpacingExtra="2dp"
-            android:text="@string/profile_work_experience_clearscanai_content"
+            android:text="@string/profile_experience_clearscanai_content"
             android:textSize="14sp" />
     </LinearLayout>
 
@@ -45,7 +45,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="4dp"
-            android:text="@string/profile_work_experience_meta_title"
+            android:text="@string/profile_experience_meta_title"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -53,7 +53,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:lineSpacingExtra="2dp"
-            android:text="@string/profile_work_experience_meta_content"
+            android:text="@string/profile_experience_meta_content"
             android:textSize="14sp" />
     </LinearLayout>
 
