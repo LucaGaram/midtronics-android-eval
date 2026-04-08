@@ -12,19 +12,6 @@ class CountryViewModel : ViewModel() {
         MutableStateFlow<CountryDetailState>(CountryDetailState.UNINITIALIZED)
     val countryDetailState: StateFlow<CountryDetailState> = _countryDetailState
 
-    init {
-        _countryDetailState.value = CountryDetailState.Success(
-            CountryDetail(
-                name = "Mexico",
-                capital = "Mexico City",
-                population = "128M",
-                area = "1.964M km²",
-                region = "Americas",
-                subregion = "North America"
-            )
-        )
-    }
-
     fun loadCountry(name: String) {
         viewModelScope.launch {
             _countryDetailState.value = CountryDetailState.LOADING
