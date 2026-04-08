@@ -28,7 +28,6 @@ class MainActivity : AppCompatActivity() {
             setCurrentScreen(it.itemId)
             true
         }
-
     }
 
     fun setCurrentScreen(bottomItemId: Int) {

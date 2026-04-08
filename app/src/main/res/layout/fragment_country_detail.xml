@@ -8,6 +8,7 @@
     android:orientation="vertical">
 
     <TextView
+        android:id="@+id/country_detail_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
@@ -21,7 +22,7 @@
         android:layout_marginBottom="8dp">
 
         <TextView
-            android:id="@+id/capital_label"
+            android:id="@+id/country_detail_capital_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/country_detail_capital"
@@ -31,13 +32,13 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/capital_value"
+            android:id="@+id/country_detail_capital"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Buenos Aires"
             android:textSize="16sp"
             android:textStyle="italic"
-            app:layout_constraintBaseline_toBaselineOf="@id/capital_label"
+            app:layout_constraintBaseline_toBaselineOf="@id/country_detail_capital_label"
             app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -47,7 +48,7 @@
         android:layout_marginBottom="8dp">
 
         <TextView
-            android:id="@+id/population_label"
+            android:id="@+id/country_detail_population_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/country_detail_population"
@@ -57,13 +58,13 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/population_value"
+            android:id="@+id/country_detail_population"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="45M"
             android:textSize="16sp"
             android:textStyle="italic"
-            app:layout_constraintBaseline_toBaselineOf="@id/population_label"
+            app:layout_constraintBaseline_toBaselineOf="@id/country_detail_population_label"
             app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -73,7 +74,7 @@
         android:layout_marginBottom="8dp">
 
         <TextView
-            android:id="@+id/area_label"
+            android:id="@+id/country_detail_area_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/country_detail_area"
@@ -83,13 +84,13 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/area_value"
+            android:id="@+id/country_detail_area"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="2.78M km²"
             android:textSize="16sp"
             android:textStyle="italic"
-            app:layout_constraintBaseline_toBaselineOf="@id/area_label"
+            app:layout_constraintBaseline_toBaselineOf="@id/country_detail_area_label"
             app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -99,7 +100,7 @@
         android:layout_marginBottom="8dp">
 
         <TextView
-            android:id="@+id/region_label"
+            android:id="@+id/country_detail_region_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/country_detail_region"
@@ -109,13 +110,13 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/region_value"
+            android:id="@+id/country_detail_region"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Americas"
             android:textSize="16sp"
             android:textStyle="italic"
-            app:layout_constraintBaseline_toBaselineOf="@id/region_label"
+            app:layout_constraintBaseline_toBaselineOf="@id/country_detail_region_label"
             app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -124,7 +125,7 @@
         android:layout_height="wrap_content">
 
         <TextView
-            android:id="@+id/subregion_label"
+            android:id="@+id/country_detail_subregion_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/country_detail_subregion"
@@ -134,13 +135,13 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/subregion_value"
+            android:id="@+id/country_detail_subregion"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="South America"
             android:textSize="16sp"
             android:textStyle="italic"
-            app:layout_constraintBaseline_toBaselineOf="@id/subregion_label"
+            app:layout_constraintBaseline_toBaselineOf="@id/country_detail_subregion_label"
             app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
