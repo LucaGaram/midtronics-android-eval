@@ -31,4 +31,10 @@
     <string name="profile_education_masters_description">Centro de Investigacion en Matematicas, Guanajuato, Mexico</string>
     <string name="profile_education_bachelors_header">B.S in Mathematics </string>
     <string name="profile_education_bachelors_description">Universidad de Guanajuato, Guanajuato, Mexico</string>
+
+    <string name="country_detail_capital">Capital:</string>
+    <string name="country_detail_population">Population:</string>
+    <string name="country_detail_area">Area:</string>
+    <string name="country_detail_region">Region:</string>
+    <string name="country_detail_subregion">SubRegion:</string>
 </resources>
