@@ -39,11 +39,11 @@ class CountryDetailFragment : Fragment() {
         subregionView = view.findViewById(R.id.country_detail_subregion)
 
         val countryDetail = countryViewModel.countryDetail
-        nameView?.text = countryDetail?.name
-        capitalView?.text = countryDetail?.capital
-        populationView?.text = countryDetail?.population
-        areaView?.text = countryDetail?.area
-        regionView?.text = countryDetail?.region
-        subregionView?.text = countryDetail?.subregion
+        nameView?.text = countryDetail.value?.name
+        capitalView?.text = countryDetail.value?.capital
+        populationView?.text = countryDetail.value?.population
+        areaView?.text = countryDetail.value?.area
+        regionView?.text = countryDetail.value?.region
+        subregionView?.text = countryDetail.value?.subregion
     }
 }

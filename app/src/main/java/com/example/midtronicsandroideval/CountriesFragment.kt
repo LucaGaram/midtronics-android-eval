@@ -5,12 +5,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.midtronicsandroideval.viewmodel.CountryViewModel
 
 class CountriesFragment : Fragment() {
     var countryDetailFragment: CountryDetailFragment? = null
+    val countryViewModel: CountryViewModel by activityViewModels()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,7 +43,8 @@ class CountriesFragment : Fragment() {
         countriesRecyclerView.addItemDecoration(divider)
     }
 
-    fun openCountryDetail(country: String) {
+    fun openCountryDetail(countryName: String) {
+        countryViewModel.loadCountry(countryName)
         countryDetailFragment?.let {
             parentFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container_view, countryDetailFragment!!)
