@@ -3,4 +3,25 @@
     <string name="profile_fragment_header">Profile</string>
     <string name="countries_fragment_header">Countries</string>
     <string name="country_detail_fragment_header">Country Detail</string>
+
+    <string name="profile_name">Luis Carlos Garcia Ramos</string>
+    <string name="profile_position">Software Engineer</string>
+    <string name="profile_work_experience_header">Work Experience</string>
+    <string name="profile_work_experience_clearscanai_title">ClearScanAI - Stockholm, Sweden</string>
+    <string name="profile_work_experience_clearscanai_content">
+        A full-stack position at a medical AI startup spun out of KI, focused on creating the deployment pipeline and user-facing tools for a novel, Nature-published AI model.\n\n
+        • Built a production-ready full-stack application (React + TypeScript + Node.js frontend, FastAPI in Python backend, PostgreSQL, Docker) to deliver AI-driven medical results with a polished and user-friendly UI.\n
+        • Partnered with a designer to define and implement the official design system, incorporating insights from extensive user research to ensure a polished, consistent, and intuitive user experience across the application.\n
+        • Created interactive demos and visualization tools that effectively communicated the AI model’s value to potential investors.\n
+        • Designed CI/CD workflows and deployment strategies for secure packaging of proprietary ML models, exploring containerized solutions (Docker, Singularity) and encrypted installers for on-premise execution.\n
+        • Investigated and resolved cross-platform deployment challenges, balancing performance, security, and regulatory constraints.
+    </string>
+    <string name="profile_work_experience_meta_title">Meta - Seattle, US</string>
+    <string name="profile_work_experience_meta_content">
+        A generalist role with primary responsibilities on the Android In-App Browser (Facebook and Instagram) and additional experience in multi-platform projects.\n\n
+        • Developed and launched NUX elements for the Link History feature using Kotlin and the Android SDK and later led cross-platform experiments on both Android and iOS that boosted user engagement and surpassed expected revenue coverage by over 50%, all in close collaboration with design and privacy partners.\n
+        • Engineered critical In-App Browser enhancements for e-commerce, customizing the UI and data collection for Amazon\'s Buy with Prime collaboration and owning the technical exploration for a new subscription checkout flow using JavaScript bridging and DOM mutation observers.\n
+        • Drove significant improvements in engineering productivity by leading docathons and cleanathons, enhancing documentation and code quality to save an estimated one year of engineering work.\n
+        • Contributed to a cross-platform initiative building mini-app experiences with a PHP/Hack-based UI framework, and explored its integration with Ads Manager, one of the most complex React codebases.
+    </string>
 </resources>
