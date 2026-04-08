@@ -2,7 +2,6 @@ package com.example.midtronicsandroideval.remote
 
 import androidx.core.text.htmlEncode
 import com.example.midtronicsandroideval.model.ApiCountry
-import com.example.midtronicsandroideval.model.CountryDetail
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Dispatchers
@@ -27,9 +26,9 @@ object CountryApiService {
     private val service = retrofit.create(CountryApi::class.java)
 
 
-    suspend fun fetchCountry(name: String): CountryDetail {
+    suspend fun fetchCountry(name: String): ApiCountry {
         val countryJson = fetchCountryFromApi(name)
-        return parseCountryDetail(countryJson)
+        return parseApiCountry(countryJson)
     }
 
     private suspend fun fetchCountryFromApi(name: String): String {
@@ -38,7 +37,7 @@ object CountryApiService {
         }
     }
 
-    private fun parseCountryDetail(countryJson: String): CountryDetail {
+    private fun parseApiCountry(countryJson: String): ApiCountry {
         val listType = object : TypeToken<List<ApiCountry>>() {}.type
         val apiCountries: List<ApiCountry> = Gson().fromJson(countryJson, listType)
 
@@ -46,16 +45,7 @@ object CountryApiService {
             throw Exception("Country not found")
         }
 
-        return apiCountries.first().let { country ->
-            CountryDetail(
-                name = country.name.common,
-                capital = country.capital?.firstOrNull(),
-                population = country.population?.toString(),
-                area = country.area?.toString(),
-                region = country.region,
-                subregion = country.subregion
-            )
-        }
+        return apiCountries.first()
     }
 
     interface CountryApi {
