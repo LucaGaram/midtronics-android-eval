@@ -1,7 +1,8 @@
-package com.example.midtronicsandroideval
+package com.example.midtronicsandroideval.ui
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.example.midtronicsandroideval.R
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 

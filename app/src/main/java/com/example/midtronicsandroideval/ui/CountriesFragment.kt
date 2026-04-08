@@ -1,4 +1,4 @@
-package com.example.midtronicsandroideval
+package com.example.midtronicsandroideval.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,7 +9,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.midtronicsandroideval.viewmodel.CountryViewModel
+import com.example.midtronicsandroideval.R
 
 class CountriesFragment : Fragment() {
     var countryDetailFragment: CountryDetailFragment? = null

@@ -1,10 +1,8 @@
-package com.example.midtronicsandroideval.viewmodel
+package com.example.midtronicsandroideval.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.midtronicsandroideval.domain.CountryDetailState
-import com.example.midtronicsandroideval.model.CountryDetail
-import com.example.midtronicsandroideval.repository.CountryRepository
+import com.example.midtronicsandroideval.data.CountryRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch

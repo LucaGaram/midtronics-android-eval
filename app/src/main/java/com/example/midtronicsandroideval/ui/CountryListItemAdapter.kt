@@ -1,10 +1,11 @@
-package com.example.midtronicsandroideval
+package com.example.midtronicsandroideval.ui
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.midtronicsandroideval.R
 
 class CountryListItemAdapter(
     private val countries: List<String>,

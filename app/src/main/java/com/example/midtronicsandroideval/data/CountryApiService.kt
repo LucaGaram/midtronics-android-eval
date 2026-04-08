@@ -1,7 +1,6 @@
-package com.example.midtronicsandroideval.remote
+package com.example.midtronicsandroideval.data
 
 import androidx.core.text.htmlEncode
-import com.example.midtronicsandroideval.model.ApiCountry
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Dispatchers
@@ -11,6 +10,7 @@ import okhttp3.ResponseBody
 import retrofit2.Retrofit
 import retrofit2.http.GET
 import retrofit2.http.Path
+import java.security.SecureRandom
 import java.security.cert.X509Certificate
 import javax.net.ssl.SSLContext
 import javax.net.ssl.TrustManager
@@ -26,7 +26,7 @@ object CountryApiService {
     private val service = retrofit.create(CountryApi::class.java)
 
 
-    suspend fun fetchCountry(name: String): ApiCountry {
+    suspend fun fetchCountry(name: String): CountryDetailDto {
         val countryJson = fetchCountryFromApi(name)
         return parseApiCountry(countryJson)
     }
@@ -37,9 +37,9 @@ object CountryApiService {
         }
     }
 
-    private fun parseApiCountry(countryJson: String): ApiCountry {
-        val listType = object : TypeToken<List<ApiCountry>>() {}.type
-        val apiCountries: List<ApiCountry> = Gson().fromJson(countryJson, listType)
+    private fun parseApiCountry(countryJson: String): CountryDetailDto {
+        val listType = object : TypeToken<List<CountryDetailDto>>() {}.type
+        val apiCountries: List<CountryDetailDto> = Gson().fromJson(countryJson, listType)
 
         if (apiCountries.isEmpty()) {
             throw Exception("Country not found")
@@ -67,7 +67,7 @@ object CountryApiService {
         )
 
         val sslContext = SSLContext.getInstance("TLS")
-        sslContext.init(null, trustAllCerts, java.security.SecureRandom())
+        sslContext.init(null, trustAllCerts, SecureRandom())
 
         return OkHttpClient.Builder()
             .sslSocketFactory(sslContext.socketFactory, trustAllCerts[0] as X509TrustManager)

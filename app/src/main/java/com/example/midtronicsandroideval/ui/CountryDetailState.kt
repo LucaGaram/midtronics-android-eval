@@ -1,6 +1,4 @@
-package com.example.midtronicsandroideval.domain
-
-import com.example.midtronicsandroideval.model.CountryDetail
+package com.example.midtronicsandroideval.ui
 
 sealed class CountryDetailState {
     data object UNINITIALIZED : CountryDetailState()

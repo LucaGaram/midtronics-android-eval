@@ -1,4 +1,4 @@
-package com.example.midtronicsandroideval
+package com.example.midtronicsandroideval.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -10,8 +10,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.midtronicsandroideval.domain.CountryDetailState
-import com.example.midtronicsandroideval.viewmodel.CountryViewModel
+import com.example.midtronicsandroideval.R
 import kotlinx.coroutines.launch
 
 
