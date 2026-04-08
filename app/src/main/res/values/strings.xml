@@ -24,4 +24,10 @@
         • Drove significant improvements in engineering productivity by leading docathons and cleanathons, enhancing documentation and code quality to save an estimated one year of engineering work.\n
         • Contributed to a cross-platform initiative building mini-app experiences with a PHP/Hack-based UI framework, and explored its integration with Ads Manager, one of the most complex React codebases.
     </string>
+
+    <string name="profile_education_header">Education</string>
+    <string name="profile_education_masters_header">M.S. in Computer Science and Industrial Mathematics</string>
+    <string name="profile_education_masters_description">Centro de Investigacion en Matematicas, Guanajuato, Mexico</string>
+    <string name="profile_education_bachelors_header">B.S in Mathematics </string>
+    <string name="profile_education_bachelors_description">Universidad de Guanajuato, Guanajuato, Mexico</string>
 </resources>

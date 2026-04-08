@@ -24,9 +24,12 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
             <include layout="@layout/profile_experience_section" />
+
+            <include layout="@layout/profile_education_section" />
         </LinearLayout>
 
     </ScrollView>
