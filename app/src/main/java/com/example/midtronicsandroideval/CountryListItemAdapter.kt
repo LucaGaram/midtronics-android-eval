@@ -6,7 +6,10 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-class CountryListItemAdapter(private val countries: List<String>) :
+class CountryListItemAdapter(
+    private val countries: List<String>,
+    private val onItemClick: (String) -> Unit
+) :
     RecyclerView.Adapter<CountryListItemAdapter.CountryListItemViewHolder>() {
 
     class CountryListItemViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -21,6 +24,7 @@ class CountryListItemAdapter(private val countries: List<String>) :
 
     override fun onBindViewHolder(holder: CountryListItemViewHolder, position: Int) {
         holder.countryTextView.text = countries[position]
+        holder.countryTextView.setOnClickListener { onItemClick(countries[position]) }
     }
 
     override fun getItemCount(): Int = countries.size

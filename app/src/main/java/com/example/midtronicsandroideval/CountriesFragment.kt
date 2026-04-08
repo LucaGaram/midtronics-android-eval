@@ -10,6 +10,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 class CountriesFragment : Fragment() {
+    var countryDetailFragment: CountryDetailFragment? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        countryDetailFragment = CountryDetailFragment()
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -24,13 +30,21 @@ class CountriesFragment : Fragment() {
         val countriesRecyclerView = view.findViewById<RecyclerView>(R.id.countries_recycler_view)
         val countries = resources.getStringArray(R.array.countries_array).toList()
         countriesRecyclerView.layoutManager = LinearLayoutManager(requireContext())
-        countriesRecyclerView.adapter = CountryListItemAdapter(countries)
+        countriesRecyclerView.adapter = CountryListItemAdapter(countries, ::openCountryDetail)
 
         val divider = DividerItemDecoration(
             countriesRecyclerView.context,
             LinearLayoutManager.VERTICAL
         )
         countriesRecyclerView.addItemDecoration(divider)
+    }
+
+    fun openCountryDetail(country: String) {
+        countryDetailFragment?.let {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container_view, countryDetailFragment!!)
+                .commit()
+        }
     }
 
 }
