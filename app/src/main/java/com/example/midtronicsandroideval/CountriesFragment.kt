@@ -43,6 +43,7 @@ class CountriesFragment : Fragment() {
         countryDetailFragment?.let {
             parentFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container_view, countryDetailFragment!!)
+                .addToBackStack("")
                 .commit()
         }
     }
