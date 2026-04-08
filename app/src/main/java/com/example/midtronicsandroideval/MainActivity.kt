@@ -7,6 +7,8 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
+    var topBar: MaterialToolbar? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -14,23 +16,28 @@ class MainActivity : AppCompatActivity() {
         val profileFragment = ProfileFragment()
         val countriesFragment = CountriesFragment()
 
-        setCurrentScreen(profileFragment)
+        setCurrentScreen(profileFragment, R.string.profile_fragment_header)
 
         val bottomNavigationView = findViewById<BottomNavigationView>(R.id.bottom_navigation)
         bottomNavigationView.setOnItemSelectedListener {
             when (it.itemId) {
-                R.id.profile -> setCurrentScreen(profileFragment)
-                R.id.countries -> setCurrentScreen(countriesFragment)
+                R.id.profile -> setCurrentScreen(profileFragment, R.string.profile_fragment_header)
+                R.id.countries -> setCurrentScreen(
+                    countriesFragment,
+                    R.string.countries_fragment_header
+                )
             }
             true
         }
 
-        val topBar = findViewById<MaterialToolbar>(R.id.top_bar)
-        topBar.setTitle(R.string.profile_fragment_header)
+        topBar = findViewById(R.id.top_bar)
+        topBar?.setTitle(R.string.profile_fragment_header)
     }
 
-    fun setCurrentScreen(fragment: Fragment) =
+    fun setCurrentScreen(fragment: Fragment, titleId: Int) {
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragment_container_view, fragment)
             .commit()
+        topBar?.setTitle(titleId)
+    }
 }
