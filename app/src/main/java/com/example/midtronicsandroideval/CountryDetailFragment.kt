@@ -7,7 +7,12 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.example.midtronicsandroideval.model.CountryDetail
 import com.example.midtronicsandroideval.viewmodel.CountryViewModel
+import kotlinx.coroutines.launch
 
 
 class CountryDetailFragment : Fragment() {
@@ -38,12 +43,22 @@ class CountryDetailFragment : Fragment() {
         regionView = view.findViewById(R.id.country_detail_region)
         subregionView = view.findViewById(R.id.country_detail_subregion)
 
-        val countryDetail = countryViewModel.countryDetail
-        nameView?.text = countryDetail.value?.name
-        capitalView?.text = countryDetail.value?.capital
-        populationView?.text = countryDetail.value?.population
-        areaView?.text = countryDetail.value?.area
-        regionView?.text = countryDetail.value?.region
-        subregionView?.text = countryDetail.value?.subregion
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                countryViewModel.countryDetail.collect { countryDetail ->
+                    render(countryDetail)
+                }
+            }
+        }
+
+    }
+
+    private fun render(countryDetail: CountryDetail?) {
+        nameView?.text = countryDetail?.name
+        capitalView?.text = countryDetail?.capital
+        populationView?.text = countryDetail?.population
+        areaView?.text = countryDetail?.area
+        regionView?.text = countryDetail?.region
+        subregionView?.text = countryDetail?.subregion
     }
 }
