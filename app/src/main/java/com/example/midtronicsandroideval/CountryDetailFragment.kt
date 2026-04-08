@@ -10,7 +10,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.midtronicsandroideval.model.CountryDetail
+import com.example.midtronicsandroideval.domain.CountryDetailState
 import com.example.midtronicsandroideval.viewmodel.CountryViewModel
 import kotlinx.coroutines.launch
 
@@ -45,20 +45,42 @@ class CountryDetailFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                countryViewModel.countryDetail.collect { countryDetail ->
-                    render(countryDetail)
+                countryViewModel.countryDetailState.collect { countryDetailState ->
+                    render(countryDetailState)
                 }
             }
         }
 
     }
 
-    private fun render(countryDetail: CountryDetail?) {
-        nameView?.text = countryDetail?.name
-        capitalView?.text = countryDetail?.capital
-        populationView?.text = countryDetail?.population
-        areaView?.text = countryDetail?.area
-        regionView?.text = countryDetail?.region
-        subregionView?.text = countryDetail?.subregion
+    private fun render(countryDetailState: CountryDetailState) {
+        val countryDetail = (countryDetailState as? CountryDetailState.Success)?.data
+
+        nameView?.text = when (countryDetailState) {
+            is CountryDetailState.Success -> {
+                countryDetailState.data.name
+            }
+
+            is CountryDetailState.Error -> {
+                "Something went wrong..."
+            }
+
+            is CountryDetailState.LOADING -> {
+                "Loading.."
+            }
+
+            else -> {
+                "Uninitialized"
+            }
+        }
+
+
+        capitalView?.text = countryDetail?.capital ?: "-"
+        populationView?.text = countryDetail?.population ?: "-"
+        areaView?.text = countryDetail?.area ?: "-"
+        regionView?.text = countryDetail?.region ?: "-"
+        subregionView?.text = countryDetail?.subregion ?: "-"
+
+
     }
 }

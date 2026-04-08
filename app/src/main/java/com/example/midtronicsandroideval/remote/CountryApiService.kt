@@ -1,18 +1,40 @@
 package com.example.midtronicsandroideval.remote
 
+import androidx.core.text.htmlEncode
 import com.example.midtronicsandroideval.model.ApiCountry
 import com.example.midtronicsandroideval.model.CountryDetail
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
+import okhttp3.ResponseBody
+import retrofit2.Retrofit
+import retrofit2.http.GET
+import retrofit2.http.Path
+import java.security.cert.X509Certificate
+import javax.net.ssl.SSLContext
+import javax.net.ssl.TrustManager
+import javax.net.ssl.X509TrustManager
 
 object CountryApiService {
+
+    private const val BASE_URL = "https://restcountries.com/"
+    private val retrofit = Retrofit.Builder()
+        .baseUrl(BASE_URL)
+        .build()
+    private val service = retrofit.create(CountryApi::class.java)
+
+
     suspend fun fetchCountry(name: String): CountryDetail {
         val countryJson = fetchCountryFromApi(name)
         return parseCountryDetail(countryJson)
     }
 
     private suspend fun fetchCountryFromApi(name: String): String {
-        return COUNTRY_MOCK_API_RESPONSE
+        return withContext(Dispatchers.IO) {
+            service.getCountryJson(name.htmlEncode()).string()
+        }
     }
 
     private fun parseCountryDetail(countryJson: String): CountryDetail {
