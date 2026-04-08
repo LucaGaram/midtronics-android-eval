@@ -5,6 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class CountriesFragment : Fragment() {
 
@@ -14,4 +17,20 @@ class CountriesFragment : Fragment() {
     ): View? {
         return inflater.inflate(R.layout.fragment_countries, container, false)
     }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val countriesRecyclerView = view.findViewById<RecyclerView>(R.id.countries_recycler_view)
+        val countries = resources.getStringArray(R.array.countries_array).toList()
+        countriesRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+        countriesRecyclerView.adapter = CountryListItemAdapter(countries)
+
+        val divider = DividerItemDecoration(
+            countriesRecyclerView.context,
+            LinearLayoutManager.VERTICAL
+        )
+        countriesRecyclerView.addItemDecoration(divider)
+    }
+
 }
