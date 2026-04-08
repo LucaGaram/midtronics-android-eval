@@ -49,9 +49,9 @@ object CountryApiService {
         return apiCountries.first().let { country ->
             CountryDetail(
                 name = country.name.common,
-                capital = country.capital.firstOrNull().orEmpty(),
-                population = country.population.toString(),
-                area = country.area.toString(),
+                capital = country.capital?.firstOrNull(),
+                population = country.population?.toString(),
+                area = country.area?.toString(),
                 region = country.region,
                 subregion = country.subregion
             )
