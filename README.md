@@ -5,10 +5,29 @@ This project implements a simple Android application with two main features.
 * A profile screen with my professional information, including experience and education background.
 * A list of countries that displays the details of the selected country in a separate screen.
 
+## How it looks
+
+### Profile Screen
+
+![Profile Screen](assets/profile_screen.png)
+
+### Country List Screen
+
+![Country List Screen](assets/countries_screen.png)
+
+### Country Detail Screens
+
+![Country Detail](assets/country_detail.png)
+![Country Detail Incomplete](assets/country_detail_incomplete.png)
+![Country Detail Error](assets/country_detail_error.png)
+
+### Navigation
+
 ## Architecture Overview
 
 This app follows the MVVM pattern for the UI and the repository pattern for the data, ensuring in
-both cases separation of concerns.
+both cases separation of concerns. The layout is structured with XML instead of any other more
+modern approach simulating the compatibility required by the surfaces developed by Midtronics.
 
 * **Data Layer**:
     * `CountryDetailDto`: Data model that receives the restcountries api response.
